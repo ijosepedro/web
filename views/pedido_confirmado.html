@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado - Elegancia Store</title>
+    <link rel="stylesheet" href="../public/css/pagina_principal.css">
+    <link rel="stylesheet" href="../public/css/global/cabecalho.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .confirmation-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .confirmation-box {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .confirmation-box h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-box p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .order-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .order-info-row strong {
+            color: #333;
+        }
+
+        .order-info-row span {
+            color: #666;
+        }
+
+        .order-items-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 30px 0 20px;
+            text-align: left;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .order-item img {
+            width: 60px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 15px;
+        }
+
+        .order-item-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .order-item-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .order-item-qty {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .order-item-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f39c12;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            margin-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .email-notification {
+            margin-top: 30px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <section class="cabecalho">
+        <div class="logo"><a href="pagina_principal.html">ELEGANCIA</a></div>
+        <ul>
+            <li><h4>Novidades</h4></li>
+            <li><h4>Feminino</h4></li>
+            <li><h4>Masculino</h4></li>
+            <li><h4>Acessórios</h4></li>
+        </ul>
+        <div class="pesquisa">
+            <img src="../public/assets/lupa.png" alt="Ícone de busca">
+            <form action=""><input type="text" placeholder="Buscar produtos..."></form>
+        </div>
+        <div class="area-dados">
+            <a href="perfil.html"><img id="usuario" src="../public/assets/perfil.png" alt="Perfil"></a>
+            <a href="#" id="carrinho-link"><img id="carrinho" src="../public/assets/carrinho.png" alt="Carrinho"></a>        </div>
+    </section>
+
+    <div class="confirmation-container">
+        <div class="confirmation-box">
+            <div class="success-icon">✓</div>
+            <h1>Pedido Confirmado!</h1>
+            <p>Obrigado pela sua compra. Seu pedido foi recebido e está sendo processado.</p>
+
+            <div class="order-info" id="order-info">
+                <!-- Informações do pedido serão inseridas aqui -->
+            </div>
+
+            <div class="order-items-title">Itens do Pedido</div>
+            <div id="order-items">
+                <!-- Itens do pedido serão inseridos aqui -->
+            </div>
+
+            <div class="order-total">
+                <span>Total do Pedido:</span>
+                <span id="order-total">R$ 0,00</span>
+            </div>
+
+            <div class="email-notification">
+                📧 Um e-mail de confirmação foi enviado para você com todos os detalhes do pedido.
+            </div>
+
+            <div class="action-buttons">
+                <a href="pagina_principal.html" class="btn btn-primary">Continuar Comprando</a>
+                <a href="perfil.html" class="btn btn-secondary">Ver Meus Pedidos</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../public/js/produtos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const pedido = JSON.parse(sessionStorage.getItem("ultimoPedido"));
+            const orderInfoContainer = document.getElementById("order-info");
+            const orderItemsContainer = document.getElementById("order-items");
+            const orderTotalElement = document.getElementById("order-total");
+
+            if (!pedido) {
+                window.location.href = "pagina_principal.html";
+                return;
+            }
+
+            // Renderizar informações do pedido
+            const metodoPagamento = {
+                'credit': 'Cartão de Crédito',
+                'debit': 'Cartão de Débito',
+                'pix': 'PIX'
+            };
+
+            orderInfoContainer.innerHTML = `
+                <div class="order-info-row">
+                    <strong>Número do Pedido:</strong>
+                    <span>${pedido.id}</span>
+                </div>
+                <div class="order-info-row">
+                    <strong>Data:</strong>
+                    <span>${pedido.data}</span>
+                </div>
+                <div class="order-info-row">
+                    <strong>Método de Pagamento:</strong>
+                    <span>${metodoPagamento[pedido.pagamento] || 'Não informado'}</span>
+                </div>
+                <div class="order-info-row">
+                    <strong>Endereço de Entrega:</strong>
+                    <span>${pedido.cliente.endereco}</span>
+                </div>
+            `;
+
+            // Renderizar itens do pedido
+            pedido.itens.forEach(item => {
+                const produtoInfo = produtos.find(p => p.id === item.id);
+                if (produtoInfo) {
+                    const subtotalItem = produtoInfo.preco * item.quantidade;
+
+                    const itemHTML = `
+                        <div class="order-item">
+                            <img src="../public/assets/${produtoInfo.imagem}" alt="${produtoInfo.nome}">
+                            <div class="order-item-info">
+                                <div class="order-item-name">${produtoInfo.nome}</div>
+                                <div class="order-item-qty">Quantidade: ${item.quantidade}</div>
+                            </div>
+                            <div class="order-item-price">R$ ${subtotalItem.toFixed(2).replace(".", ",")}</div>
+                        </div>
+                    `;
+                    orderItemsContainer.innerHTML += itemHTML;
+                }
+            });
+
+            // Exibir total
+            orderTotalElement.textContent = `R$ ${pedido.total.toFixed(2).replace(".", ",")}`;
+
+            // Limpar pedido da sessionStorage
+            sessionStorage.removeItem("ultimoPedido");
+        });
+    </script>
+    <div id="sidecart-overlay" class="sidecart-overlay"></div>
+    <div id="sidecart" class="sidecart">
+        <div class="sidecart-header">
+            <h3>Meu Carrinho</h3>
+            <button id="close-cart-btn">&times;</button>
+        </div>
+        <div id="sidecart-items" class="sidecart-items"></div>
+        <div class="sidecart-footer">
+            <div id="sidecart-total" class="sidecart-total"></div>
+            <a href="checkout.html" id="sidecart-checkout-btn" class="btn-checkout">Finalizar Compra</a>
+        </div>
+    </div>
+
+    <script src="../public/js/produtos.js"></script>
+    <script src="../public/js/carrinho.js"></script>
+    <script src="../public/js/sidecart.js"></script>
+
+    </body>
+</html>

@@ -1,0 +1,131 @@
+/* ================================ */
+/* ==== ESTILOS DO CARRINHO LATERAL ==== */
+/* ================================ */
+
+/* Overlay que escurece o fundo */
+.sidecart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden; /* Começa escondido */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidecart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* O painel do carrinho */
+.sidecart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 400px; /* Largura do carrinho */
+    height: 100%;
+    background-color: white;
+    box-shadow: -2px 0 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    
+    /* Começa escondido fora da tela */
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Classe 'open' para mostrar o carrinho */
+.sidecart.open {
+    transform: translateX(0);
+}
+
+/* Estilos do conteúdo do carrinho */
+.sidecart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidecart-header h3 {
+    margin: 0;
+}
+
+#close-cart-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+.sidecart-items {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidecart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sidecart-item img {
+    width: 70px;
+    height: 90px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 4px;
+}
+
+.sidecart-item-info {
+    flex-grow: 1;
+}
+.sidecart-item-info h4 { margin: 0 0 5px 0; font-size: 1em; }
+.sidecart-item-info p { margin: 0 0 10px 0; font-size: 0.9em; color: #666; }
+
+.btn-remover-item {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 0 5px;
+}
+
+.sidecart-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+
+.sidecart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.btn-checkout {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: orange;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+.btn-checkout:hover {
+    background-color: darkorange;
+}

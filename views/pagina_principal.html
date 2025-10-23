@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegancia Store</title>
+    <link rel="stylesheet" href="../public/css/pagina_principal.css">
+    <link rel="stylesheet" href="../public/css/global/cabecalho.css">
+    <link rel="stylesheet" href="../public/css/sidecart.css"> </head>
+<body>  
+    <section class="cabecalho">
+        <div class="logo"><a href="pagina_principal.html">ELEGANCIA</a></div>
+        <ul><li><h4>Novidades</h4></li><li><h4>Feminino</h4></li><li><h4>Masculino</h4></li><li><h4>Acessórios</h4></li></ul>
+        <div class="pesquisa"><img src="../public/assets/lupa.png" alt="Busca"><form action=""><input type="text" placeholder="Buscar produtos..."></form></div>
+        <div class="area-dados">
+            <a href="perfil.html"><img id="usuario" src="../public/assets/perfil.png" alt="Perfil"></a>
+            <a href="#" id="carrinho-link"><img id="carrinho" src="../public/assets/carrinho.png" alt="Carrinho"></a>
+        </div>
+    </section>
+
+    <section class="propaganda">
+        <img src="../public/assets/propaganda.jpg" alt="Propaganda">
+        <div class="conteudo-propaganda">
+            <h1>NOVA COLEÇÃO</h1>
+            <h3>Descubra as últimas tendências da moda feminina</h3>
+            <button>Explorar Coleção</button>
+        </div>
+    </section>
+
+    <main>
+        <div class="filtro">
+            <h3>Filtros</h3>
+
+            <h4 class="categoria">Categoria</h4>
+            <div class="opcoes" id="filtro-categorias">
+                </div>
+
+            <h4 class="categoria" style="margin-top: 20px;">Preço</h4>
+            <div class="opcoes">
+                <input type="range" style="width: 100%;">
+            </div>
+        </div>
+        <div class="area-produto">
+            <h1>Todos</h1>
+            <div class="lista-produtos" id="lista-produtos">
+                </div>
+        </div>
+    </main>
+
+    <div id="sidecart-overlay" class="sidecart-overlay"></div>
+    <div id="sidecart" class="sidecart">
+        <div class="sidecart-header">
+            <h3>Meu Carrinho</h3>
+            <button id="close-cart-btn">&times;</button>
+        </div>
+        <div id="sidecart-items" class="sidecart-items"></div>
+        <div class="sidecart-footer">
+            <div id="sidecart-total" class="sidecart-total"></div>
+            <a href="checkout.html" id="sidecart-checkout-btn" class="btn-checkout">Finalizar Compra</a>
+        </div>
+    </div>
+
+    <script src="../public/js/produtos.js"></script>
+    <script src="../public/js/carrinho.js"></script>
+    <script src="../public/js/sidecart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const containerProdutos = document.getElementById('lista-produtos');
+            const containerFiltros = document.getElementById('filtro-categorias');
+
+            // --- FUNÇÃO PARA RENDERIZAR OS PRODUTOS NA TELA ---
+            function renderizarProdutos(produtosParaMostrar) {
+                containerProdutos.innerHTML = ''; // Limpa a lista antes de renderizar
+
+                if (produtosParaMostrar.length === 0) {
+                    containerProdutos.innerHTML = '<p>Nenhum produto encontrado com este filtro.</p>';
+                    return;
+                }
+
+                produtosParaMostrar.forEach(p => {
+                    containerProdutos.innerHTML += `
+                        <div class="produto">
+                            <div class="foto-produto">
+                                <img src="../public/assets/${p.imagem}" alt="${p.nome}">
+                                <button class="btn-comprar" data-id-produto="${p.id}">ADICIONAR AO CARRINHO</button>
+                            </div>
+                            <div class="info-produto">
+                                <p>${p.categoria.toUpperCase()}</p>
+                                <h4>${p.nome}</h4>
+                                <h3>R$ ${p.preco.toFixed(2).replace('.', ',')}</h3>
+                            </div>
+                        </div>`;
+                });
+
+                // Adiciona novamente o evento de clique aos novos botões
+                containerProdutos.querySelectorAll('.btn-comprar').forEach(btn => {
+                    btn.addEventListener('click', e => adicionarAoCarrinho(e.target.dataset.idProduto));
+                });
+            }
+
+            // --- LÓGICA DOS FILTROS ---
+            function configurarFiltros() {
+                // 1. Encontra todas as categorias únicas a partir da nossa "base de dados" de produtos
+                const categoriasUnicas = [...new Set(produtos.map(p => p.categoria))];
+                
+                // 2. Cria os checkboxes para cada categoria
+                containerFiltros.innerHTML = ''; // Limpa filtros antigos
+                categoriasUnicas.forEach(categoria => {
+                    containerFiltros.innerHTML += `
+                        <p>
+                            <input type="checkbox" class="filtro-categoria" id="${categoria}" value="${categoria}">
+                            <label for="${categoria}">${categoria}</label>
+                        </p>
+                    `;
+                });
+
+                // 3. Adiciona um "ouvinte" para quando um filtro for alterado
+                const checkboxes = document.querySelectorAll('.filtro-categoria');
+                checkboxes.forEach(cb => {
+                    cb.addEventListener('change', aplicarFiltros);
+                });
+            }
+
+            // --- FUNÇÃO PARA APLICAR OS FILTROS SELECIONADOS ---
+            function aplicarFiltros() {
+                const filtrosAtivos = [];
+                document.querySelectorAll('.filtro-categoria:checked').forEach(cb => {
+                    filtrosAtivos.push(cb.value);
+                });
+
+                let produtosFiltrados;
+
+                if (filtrosAtivos.length === 0) {
+                    // Se nenhum filtro estiver ativo, mostra todos os produtos
+                    produtosFiltrados = produtos;
+                } else {
+                    // Filtra os produtos cuja categoria está na lista de filtros ativos
+                    produtosFiltrados = produtos.filter(p => filtrosAtivos.includes(p.categoria));
+                }
+
+                renderizarProdutos(produtosFiltrados);
+            }
+
+            // --- INICIALIZAÇÃO ---
+            configurarFiltros(); // Cria os checkboxes de filtro
+            aplicarFiltros();    // Renderiza a lista de produtos inicial (todos os produtos)
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
